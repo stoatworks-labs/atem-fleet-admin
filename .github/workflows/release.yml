@@ -42,6 +42,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # Every platform builds two architectures on one runner, so a native addon
+      # for the wrong one packs without a word and only fails on a user's machine.
+      - name: Check native binary architectures
+        run: node scripts/check-packaged-archs.mjs dist
+
       - name: Build macOS .pkg installers
         if: runner.os == 'macOS'
         shell: bash

@@ -9,6 +9,10 @@ files:
   - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
   - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
   - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  # npm ci compiles this addon for the build machine only, and its loader tries
+  # build/ before prebuilds/. Packed, the one copy goes into every app and the
+  # other architecture cannot load atem-connection. prebuilds/ has them all.
+  - '!**/node_modules/@julusian/freetype2/build/**'
 mac:
   category: public.app-category.video
   # Ad-hoc sign every target. Without this electron-builder skips signing

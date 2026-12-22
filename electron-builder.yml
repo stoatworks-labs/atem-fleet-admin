@@ -26,6 +26,9 @@ mac:
     - target: zip
       arch: [x64, arm64]
   notarize: false
+  extendInfo:
+    # Shown in macOS's Local Network prompt.
+    NSLocalNetworkUsageDescription: ATEM Fleet Admin connects to Blackmagic ATEM switchers on your local network to apply their settings.
 win:
   target:
     - target: nsis

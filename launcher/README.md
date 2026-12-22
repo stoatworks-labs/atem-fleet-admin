@@ -25,6 +25,10 @@ skips it, since its bundler needs FUSE on CI.)
 > app (`npm run dev` at the root, or the platform installers on the main
 > release) is the same tool without the tray/web server.
 
+On macOS the app asks for **Local Network** access the first time it opens. Say yes: without it,
+the app can't apply settings to a switcher over the network. If it's off, the app says so when
+it starts, and you can turn it on in System Settings > Privacy & Security > Local Network.
+
 ## What it does
 
 - Lists bindable network interfaces + a port field (defaults to 4720).
@@ -53,7 +57,7 @@ they ship inside the bundle.
 
 The panel/tray shell (`src/`, `src-tauri/src/`, `src-tauri/crates/`,
 `Cargo.lock`) is a file-for-file copy of
-[av-launcher](https://github.com/stoatworks-labs/av-launcher) at `804555c`;
+[av-launcher](https://github.com/stoatworks-labs/av-launcher) at `86f7c69`;
 only `src-tauri/launcher.toml` (config + theme), `tauri.conf.json`,
 `Info.plist`, `entitlements.plist`, the icons and `scripts/prepare.sh` are
 app-specific. Refresh the shell by copying those files from a newer

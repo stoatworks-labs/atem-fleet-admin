@@ -8,6 +8,7 @@ import { applyToDevice } from './services/networkApply'
 import { openFleet, pickExportDir, saveFleet } from './services/fleetStore'
 import { collectDiagnostics, init as initDiag, say } from './diag/index.js'
 import { installElectronDiagnostics } from './diag/electron.js'
+import { checkPermissionsAtLaunch } from './permissions'
 
 // Before anything that can fail, so a failure during startup is logged and
 // captured like any other. An Electron app is several processes, so the
@@ -78,6 +79,13 @@ app.whenReady().then(() => {
   })
 
   createWindow()
+
+  checkPermissionsAtLaunch([
+    {
+      kind: 'local-network',
+      why: 'Without it, ATEM Fleet Admin cannot apply settings to a switcher over the network.'
+    }
+  ])
 
   ipcMain.handle('fleet:open', () => openFleet())
   ipcMain.handle('fleet:save', (_e, fleet: FleetProject) => saveFleet(fleet))

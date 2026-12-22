@@ -162,6 +162,7 @@ There's no token, no login and no TLS. Leave it on localhost.
 
 | Symptom | Cause |
 |---|---|
+| **No switcher can be reached** | On macOS, check the app is on in System Settings > Privacy & Security > Local Network. It asks the first time it opens, and says so at every start if it's off. |
 | **Export succeeded but `Media/` is empty** | Source files missing or unreadable — check the media-missing list; it is not an error. |
 | **A device's folder is missing or has the wrong contents** | Two device names sanitised to the same folder name and one overwrote the other. |
 | **Live apply reported "skipped" rows** | Expected. Those settings can't be reached over Ethernet — use the folder export. |

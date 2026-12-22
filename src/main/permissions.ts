@@ -9,19 +9,21 @@
  * Camera, microphone and Automation also need their entitlement in the signed
  * build. Without it macOS refuses them with no prompt at all, and no code here
  * can change that.
+ *
+ * There is no network code here: an app that uses the local network also copies
+ * local-network.ts and passes its probe in, and an offline app stays offline.
  */
 import { execFile } from 'node:child_process'
-import { createSocket } from 'node:dgram'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
-import { networkInterfaces } from 'node:os'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { app, desktopCapturer, dialog, shell, systemPreferences } from 'electron'
 
 export type PermissionRequest =
-  | { kind: 'camera' | 'microphone' | 'screen' | 'local-network'; why: string }
+  | { kind: 'camera' | 'microphone' | 'screen'; why: string }
+  | { kind: 'local-network'; why: string; probe: () => Promise<State> }
   | { kind: 'automation'; why: string; target: string; targetName: string }
 
-type State = 'granted' | 'denied' | 'undetermined' | 'unknown'
+export type State = 'granted' | 'denied' | 'undetermined' | 'unknown'
 
 const NAMES = {
   camera: 'Camera',
@@ -60,49 +62,6 @@ function remember(key: string): void {
   }
 }
 
-/**
- * macOS has no way to ask whether local network access is on (FB8711182). Using
- * the network is what raises the prompt, and a blocked send fails with
- * EHOSTUNREACH, whether the user refused or has not answered yet. So: one byte
- * to a link-local multicast group on the discard port, out of each interface.
- */
-function sendOne(from: string): Promise<State> {
-  return new Promise((done) => {
-    const socket = createSocket('udp4')
-    const finish = (state: State): void => {
-      try {
-        socket.close()
-      } catch {
-        /* already closed by the error */
-      }
-      done(state)
-    }
-    const failed = (error: NodeJS.ErrnoException): void =>
-      finish(error.code === 'EHOSTUNREACH' || error.code === 'EPIPE' ? 'denied' : 'unknown')
-    socket.once('error', failed)
-    socket.bind(0, () => {
-      try {
-        socket.setMulticastInterface(from)
-      } catch (error) {
-        return failed(error as NodeJS.ErrnoException)
-      }
-      socket.send(Buffer.from([0]), 9, '224.0.0.251', (error) =>
-        error ? failed(error as NodeJS.ErrnoException) : finish('granted')
-      )
-    })
-  })
-}
-
-export async function localNetworkState(): Promise<State> {
-  const addresses = Object.values(networkInterfaces())
-    .flatMap((list) => list ?? [])
-    .filter((a) => a.family === 'IPv4' && !a.internal && a.netmask !== '255.255.255.255')
-    .map((a) => a.address)
-  const states = await Promise.all(addresses.map(sendOne))
-  if (states.includes('granted')) return 'granted'
-  return states.includes('denied') ? 'denied' : 'unknown'
-}
-
 function mediaState(kind: 'camera' | 'microphone' | 'screen'): State {
   const status = systemPreferences.getMediaAccessStatus(kind)
   if (status === 'granted') return 'granted'
@@ -130,7 +89,8 @@ async function remind(request: PermissionRequest): Promise<void> {
   const { kind } = request
   const key = request.kind === 'automation' ? `muted.${kind}.${request.target}` : `muted.${kind}`
   if (remembered()[key]) return
-  const name = app.getName()
+  // The name System Settings lists; app.getName() can be the npm package name.
+  const name = basename(process.execPath)
   const message =
     request.kind === 'automation'
       ? `${name} is not allowed to control ${request.targetName}`
@@ -173,17 +133,17 @@ async function check(request: PermissionRequest): Promise<void> {
       return
     }
     case 'local-network': {
-      let state = await localNetworkState()
+      let state = await request.probe()
       // No network yet: plugging one in later is the first chance to ask.
       while (state === 'unknown') {
         await wait(5000)
-        state = await localNetworkState()
+        state = await request.probe()
       }
       if (state === 'granted') return
       // That attempt raised macOS's prompt, if it has never been answered.
       if (!remembered()['asked.local-network']) return remember('asked.local-network')
       await wait(3000) // a new process can be blocked briefly before its rule loads
-      if ((await localNetworkState()) === 'denied') await remind(request)
+      if ((await request.probe()) === 'denied') await remind(request)
       return
     }
     case 'automation': {
@@ -203,18 +163,28 @@ async function check(request: PermissionRequest): Promise<void> {
   }
 }
 
-/** Call once the app is ready and its window exists. Never throws, never blocks. */
+const checking = new Set<string>()
+
+/**
+ * Call once the app is ready and its window exists. Never throws, never blocks.
+ * An optional feature calls it when it is switched on, or when macOS refuses it.
+ */
 export function checkPermissionsAtLaunch(requests: PermissionRequest[]): void {
   if (process.platform !== 'darwin' || process.env['STOATWORKS_SKIP_PERMISSIONS']) return
   // Unpackaged, the permission belongs to the terminal that ran us.
   if (!app.isPackaged) return
-  const run = (request: PermissionRequest): Promise<void> =>
-    check(request).catch((error) => console.warn(`[permissions] ${request.kind}:`, error))
-  // These two can wait a long time; the rest go one at a time so prompts do not stack.
+  const run = async (request: PermissionRequest): Promise<void> => {
+    const key = request.kind === 'automation' ? request.target : request.kind
+    if (checking.has(key)) return
+    checking.add(key)
+    await check(request).catch((error) => console.warn(`[permissions] ${request.kind}:`, error))
+    checking.delete(key)
+  }
+  // One at a time so prompts do not stack, then the two that can wait a long time.
   const waits = (r: PermissionRequest): boolean =>
     r.kind === 'local-network' || r.kind === 'automation'
-  requests.filter(waits).forEach((request) => void run(request))
   void requests
     .filter((r) => !waits(r))
     .reduce((before, request) => before.then(() => run(request)), Promise.resolve())
+    .then(() => requests.filter(waits).forEach((request) => void run(request)))
 }

@@ -8,6 +8,7 @@ import { applyToDevice } from './services/networkApply'
 import { openFleet, pickExportDir, saveFleet } from './services/fleetStore'
 import { collectDiagnostics, init as initDiag, say } from './diag/index.js'
 import { installElectronDiagnostics } from './diag/electron.js'
+import { localNetworkState } from './local-network'
 import { checkPermissionsAtLaunch } from './permissions'
 
 // Before anything that can fail, so a failure during startup is logged and
@@ -83,7 +84,8 @@ app.whenReady().then(() => {
   checkPermissionsAtLaunch([
     {
       kind: 'local-network',
-      why: 'Without it, ATEM Fleet Admin cannot apply settings to a switcher over the network.'
+      why: 'Without it, ATEM Fleet Admin cannot apply settings to a switcher over the network.',
+      probe: localNetworkState
     }
   ])
 

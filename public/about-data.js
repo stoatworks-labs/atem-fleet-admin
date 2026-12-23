@@ -12,7 +12,7 @@
 window.STOATWORKS_ABOUT = Object.assign({
   "name": "ATEM Fleet Admin",
   "slug": "atem-fleet-admin",
-  "version": "v0.4.11",
+  "version": "v0.4.12",
   "hook": "Set up every ATEM in the fleet at once",
   "licence": "MIT",
   "guide": "https://stoatworks-labs.com/software/atem-fleet-admin/guide/",

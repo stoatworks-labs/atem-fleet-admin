@@ -39,21 +39,21 @@ routing, and the Mini Extremes above it show neither.*
 
 ## Download
 
-**[v0.4.11](https://github.com/stoatworks-labs/atem-fleet-admin/releases/tag/v0.4.11)** — prebuilt for macOS, Windows and Linux. Pick your platform:
+**[v0.4.12](https://github.com/stoatworks-labs/atem-fleet-admin/releases/tag/v0.4.12)** — prebuilt for macOS, Windows and Linux. Pick your platform:
 
 <details>
 <summary><b>macOS</b> — Universal (Apple Silicon + Intel), Apple Silicon, Intel</summary>
 
 | Build | Download | Size |
 | --- | --- | --- |
-| Universal (Apple Silicon + Intel) · .dmg disk image | [`atem-fleet-admin-0.4.11-macos-universal.dmg`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/atem-fleet-admin-0.4.11-macos-universal.dmg) | 90 MB |
-| Apple Silicon · .dmg disk image | [`ATEM.Fleet.Admin-0.4.11-arm64.dmg`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/ATEM.Fleet.Admin-0.4.11-arm64.dmg) | 129 MB |
-| Intel · .dmg disk image | [`ATEM.Fleet.Admin-0.4.11.dmg`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/ATEM.Fleet.Admin-0.4.11.dmg) | 137 MB |
-| Universal (Apple Silicon + Intel) · .pkg installer | [`atem-fleet-admin-0.4.11-macos-universal.pkg`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/atem-fleet-admin-0.4.11-macos-universal.pkg) | 90 MB |
-| Apple Silicon · .pkg installer | [`atem-fleet-admin-0.4.11-macos-arm64.pkg`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/atem-fleet-admin-0.4.11-macos-arm64.pkg) | 129 MB |
-| Intel · .pkg installer | [`atem-fleet-admin-0.4.11-macos-x64.pkg`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/atem-fleet-admin-0.4.11-macos-x64.pkg) | 137 MB |
-| Apple Silicon · .zip archive | [`ATEM.Fleet.Admin-0.4.11-arm64-mac.zip`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/ATEM.Fleet.Admin-0.4.11-arm64-mac.zip) | 130 MB |
-| Intel · .zip archive | [`ATEM.Fleet.Admin-0.4.11-mac.zip`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/ATEM.Fleet.Admin-0.4.11-mac.zip) | 137 MB |
+| Universal (Apple Silicon + Intel) · .dmg disk image | [`atem-fleet-admin-0.4.12-macos-universal.dmg`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/atem-fleet-admin-0.4.12-macos-universal.dmg) | 90 MB |
+| Apple Silicon · .dmg disk image | [`ATEM.Fleet.Admin-0.4.12-arm64.dmg`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/ATEM.Fleet.Admin-0.4.12-arm64.dmg) | 129 MB |
+| Intel · .dmg disk image | [`ATEM.Fleet.Admin-0.4.12.dmg`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/ATEM.Fleet.Admin-0.4.12.dmg) | 136 MB |
+| Universal (Apple Silicon + Intel) · .pkg installer | [`atem-fleet-admin-0.4.12-macos-universal.pkg`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/atem-fleet-admin-0.4.12-macos-universal.pkg) | 90 MB |
+| Apple Silicon · .pkg installer | [`atem-fleet-admin-0.4.12-macos-arm64.pkg`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/atem-fleet-admin-0.4.12-macos-arm64.pkg) | 129 MB |
+| Intel · .pkg installer | [`atem-fleet-admin-0.4.12-macos-x64.pkg`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/atem-fleet-admin-0.4.12-macos-x64.pkg) | 136 MB |
+| Apple Silicon · .zip archive | [`ATEM.Fleet.Admin-0.4.12-arm64-mac.zip`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/ATEM.Fleet.Admin-0.4.12-arm64-mac.zip) | 129 MB |
+| Intel · .zip archive | [`ATEM.Fleet.Admin-0.4.12-mac.zip`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/ATEM.Fleet.Admin-0.4.12-mac.zip) | 137 MB |
 
 </details>
 
@@ -62,14 +62,14 @@ routing, and the Mini Extremes above it show neither.*
 
 | Build | Download | Size |
 | --- | --- | --- |
-| x64 & ARM64 · .exe installer | [`atem-fleet-admin-0.4.11-setup.exe`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/atem-fleet-admin-0.4.11-setup.exe) | 258 MB |
-| x64 · .exe installer | [`atem-fleet-admin-0.4.11-x64-setup.exe`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/atem-fleet-admin-0.4.11-x64-setup.exe) | 132 MB |
-| ARM64 · .exe installer | [`atem-fleet-admin-0.4.11-arm64-setup.exe`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/atem-fleet-admin-0.4.11-arm64-setup.exe) | 126 MB |
-| x64 & ARM64 · portable .exe | [`atem-fleet-admin-0.4.11-portable.exe`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/atem-fleet-admin-0.4.11-portable.exe) | 234 MB |
-| x64 · portable .exe | [`atem-fleet-admin-0.4.11-x64-portable.exe`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/atem-fleet-admin-0.4.11-x64-portable.exe) | 120 MB |
-| ARM64 · portable .exe | [`atem-fleet-admin-0.4.11-arm64-portable.exe`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/atem-fleet-admin-0.4.11-arm64-portable.exe) | 114 MB |
-| x64 · .zip archive | [`ATEM.Fleet.Admin-0.4.11-win.zip`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/ATEM.Fleet.Admin-0.4.11-win.zip) | 168 MB |
-| ARM64 · .zip archive | [`ATEM.Fleet.Admin-0.4.11-arm64-win.zip`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/ATEM.Fleet.Admin-0.4.11-arm64-win.zip) | 166 MB |
+| x64 & ARM64 · .exe installer | [`atem-fleet-admin-0.4.12-setup.exe`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/atem-fleet-admin-0.4.12-setup.exe) | 252 MB |
+| x64 · .exe installer | [`atem-fleet-admin-0.4.12-x64-setup.exe`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/atem-fleet-admin-0.4.12-x64-setup.exe) | 129 MB |
+| ARM64 · .exe installer | [`atem-fleet-admin-0.4.12-arm64-setup.exe`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/atem-fleet-admin-0.4.12-arm64-setup.exe) | 123 MB |
+| x64 & ARM64 · portable .exe | [`atem-fleet-admin-0.4.12-portable.exe`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/atem-fleet-admin-0.4.12-portable.exe) | 228 MB |
+| x64 · portable .exe | [`atem-fleet-admin-0.4.12-x64-portable.exe`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/atem-fleet-admin-0.4.12-x64-portable.exe) | 117 MB |
+| ARM64 · portable .exe | [`atem-fleet-admin-0.4.12-arm64-portable.exe`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/atem-fleet-admin-0.4.12-arm64-portable.exe) | 112 MB |
+| x64 · .zip archive | [`ATEM.Fleet.Admin-0.4.12-win.zip`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/ATEM.Fleet.Admin-0.4.12-win.zip) | 163 MB |
+| ARM64 · .zip archive | [`ATEM.Fleet.Admin-0.4.12-arm64-win.zip`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/ATEM.Fleet.Admin-0.4.12-arm64-win.zip) | 160 MB |
 
 </details>
 
@@ -78,13 +78,13 @@ routing, and the Mini Extremes above it show neither.*
 
 | Build | Download | Size |
 | --- | --- | --- |
-| x64 · .deb package (Debian/Ubuntu) | [`atem-fleet-admin_0.4.11_amd64.deb`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/atem-fleet-admin_0.4.11_amd64.deb) | 110 MB |
-| ARM64 · .deb package (Debian/Ubuntu) | [`atem-fleet-admin_0.4.11_arm64.deb`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/atem-fleet-admin_0.4.11_arm64.deb) | 104 MB |
-| x64 · .rpm package (Fedora/RHEL) | [`atem-fleet-admin-0.4.11.x86_64.rpm`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/atem-fleet-admin-0.4.11.x86_64.rpm) | 97 MB |
-| x64 · .rpm package (Fedora/RHEL) | [`ATEM.Fleet.Admin-0.4.11-1.x86_64.rpm`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/ATEM.Fleet.Admin-0.4.11-1.x86_64.rpm) | 58 MB |
-| ARM64 · .rpm package (Fedora/RHEL) | [`atem-fleet-admin-0.4.11.aarch64.rpm`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/atem-fleet-admin-0.4.11.aarch64.rpm) | 92 MB |
-| x64 · AppImage | [`ATEM.Fleet.Admin-0.4.11.AppImage`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/ATEM.Fleet.Admin-0.4.11.AppImage) | 136 MB |
-| ARM64 · AppImage | [`ATEM.Fleet.Admin-0.4.11-arm64.AppImage`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.11/ATEM.Fleet.Admin-0.4.11-arm64.AppImage) | 137 MB |
+| x64 · .deb package (Debian/Ubuntu) | [`atem-fleet-admin_0.4.12_amd64.deb`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/atem-fleet-admin_0.4.12_amd64.deb) | 109 MB |
+| ARM64 · .deb package (Debian/Ubuntu) | [`atem-fleet-admin_0.4.12_arm64.deb`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/atem-fleet-admin_0.4.12_arm64.deb) | 103 MB |
+| x64 · .rpm package (Fedora/RHEL) | [`atem-fleet-admin-0.4.12.x86_64.rpm`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/atem-fleet-admin-0.4.12.x86_64.rpm) | 97 MB |
+| x64 · .rpm package (Fedora/RHEL) | [`ATEM.Fleet.Admin-0.4.12-1.x86_64.rpm`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/ATEM.Fleet.Admin-0.4.12-1.x86_64.rpm) | 58 MB |
+| ARM64 · .rpm package (Fedora/RHEL) | [`atem-fleet-admin-0.4.12.aarch64.rpm`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/atem-fleet-admin-0.4.12.aarch64.rpm) | 92 MB |
+| x64 · AppImage | [`ATEM.Fleet.Admin-0.4.12.AppImage`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/ATEM.Fleet.Admin-0.4.12.AppImage) | 135 MB |
+| ARM64 · AppImage | [`ATEM.Fleet.Admin-0.4.12-arm64.AppImage`](https://github.com/stoatworks-labs/atem-fleet-admin/releases/download/v0.4.12/ATEM.Fleet.Admin-0.4.12-arm64.AppImage) | 136 MB |
 
 </details>
 

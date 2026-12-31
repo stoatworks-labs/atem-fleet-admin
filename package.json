@@ -74,5 +74,8 @@
     "esbuild@0.25.12": true,
     "esbuild@0.28.1": true,
     "fsevents@2.3.3": true
+  },
+  "overrides": {
+    "tar": "^8.2.3"
   }
 }
